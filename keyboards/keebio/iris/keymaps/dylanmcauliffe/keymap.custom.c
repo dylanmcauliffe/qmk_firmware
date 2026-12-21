@@ -28,10 +28,10 @@
 #define M_PASTE	LCTL( KC_V )
 #define M_REDO		LCTL( KC_Y )
 
-#define M_NAVL		LGUI( KC_LEFT )		// Niri Navigation
-#define M_NAVD		LGUI( KC_DOWN )		// Niri Navigation
+#define M_NAVL		LGUI( LCTL( KC_LEFT ) )	// Windows Navigation
+#define M_NAVD		LGUI( KC_DOWN )		// WindoNiriws Navigation
 #define M_NAVU		LGUI( KC_UP )			// Niri Navigation
-#define M_NAVR		LGUI( KC_RGHT )		// Niri Navigation
+#define M_NAVR		LGUI( LCTL( KC_RGHT ) )	// Windows Navigation
 
 #define M_MOVL		LGUI( LSFT( KC_LEFT ) )	// Niri Navigation
 #define M_MOVD		LGUI( LSFT( KC_DOWN ) )	// Niri Navigation
