@@ -48,7 +48,7 @@
 		"backlight": false,
 		"battery": false,
 		"bootmagic": true,
-		"blutooth": false,
+		"bluetooth": false,
 		"caps_word": true,
 		"combo": true,
 		"command": false,
