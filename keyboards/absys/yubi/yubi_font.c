@@ -1,3 +1,9 @@
+// Copyright 2026 Dylan McAuliffe
+// SPDX-License-Identifier: GPL-2.0-or-later WITH BSD-2-Clause
+
+// Modified from QMK's default OLED font (drivers/oled/glcdfont.c),
+// itself derived from the Adafruit GFX Library font.
+
 #include "progmem.h"
 
 static const unsigned char PROGMEM font[] = {
