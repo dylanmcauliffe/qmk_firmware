@@ -19,4 +19,9 @@
 
 #define QUICK_TAP_TERM_PER_KEY
 
+// Encoder: match absys/yubi's pulse count, and reverse the rotation direction.
+// The iris rev6's encoder wired A=B3/B=B2 reads opposite to the yubi's.
+#define ENCODER_RESOLUTION 2
+#define ENCODER_DIRECTION_FLIP
+
 //#define ENABLE_COMPILE_KEYCODE
