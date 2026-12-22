@@ -77,13 +77,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [_QWERTY]		= { ENCODER_CCW_CW( M_NAVL,	M_NAVR ),		ENCODER_CCW_CW( KC_MPRV,	KC_MNXT )  },
-    [_COLEMAK]		= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( _______,	_______ )  },
-    [_FUNCTION]	= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( KC_VOLD,	KC_VOLU )  },
-    [_NAVIGATION]	= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( MS_WHLD,	MS_WHLU )  },
-    [_NUMBER]		= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( _______,	_______ )  },
-    [_QUANTUM]		= { ENCODER_CCW_CW( UG_PREV,	UG_NEXT ),	ENCODER_CCW_CW( UG_VALD,	UG_VALU )  },
-    [_BLANK]		= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( _______,	_______ )  },
+	[_QWERTY]		= { ENCODER_CCW_CW( M_NAVL,	M_NAVR ),		ENCODER_CCW_CW( KC_MPRV,	KC_MNXT )  },
+	[_COLEMAK]	= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( _______,	_______ )  },
+	[_FUNCTION]	= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( KC_VOLD,	KC_VOLU )  },
+	[_NAVIGATION]	= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( MS_WHLD,	MS_WHLU )  },
+	[_NUMBER]		= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( _______,	_______ )  },
+	[_QUANTUM]	= { ENCODER_CCW_CW( UG_PREV,	UG_NEXT ),	ENCODER_CCW_CW( UG_VALD,	UG_VALU )  },
+	[_BLANK]		= { ENCODER_CCW_CW( _______,	_______ ),	ENCODER_CCW_CW( _______,	_______ )  },
 };
 #endif
 
@@ -121,6 +121,8 @@ static void render_status(void) {
 			oled_write_P(PSTR(" UNKNOWN BASE LAYER\n"), false);
 	}
 
+	// The util layers sit above the highest base layer index, so "any bit
+	// above highest_base_layer set" means a utility layer is active.
 	if ( layer_state > highest_base_layer ) {
 		switch ( get_highest_layer( layer_state ) ) {
 			case _FUNCTION:
@@ -153,20 +155,16 @@ static void render_status(void) {
 }
 
 bool oled_task_user(void) {
-	if (is_keyboard_master()) {
-		render_status(); // Renders the current keyboard state (layer, lock, caps, scroll, etc)
-	} else {
-		render_status();
-	}
+	render_status(); // Renders the current keyboard state (layer, lock, caps, scroll, etc)
 
 	return false;
 }
 #endif
 
 void keyboard_post_init_user(void) {
-  // Customise these values to desired behaviour
-  debug_enable =	false;
-  debug_matrix =	false;
-  debug_keyboard =	false;
-  debug_mouse =	false;
+	// Customise these values to desired behaviour
+	debug_enable =	false;
+	debug_matrix =	false;
+	debug_keyboard =	false;
+	debug_mouse =	false;
 }

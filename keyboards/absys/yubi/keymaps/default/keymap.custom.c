@@ -130,7 +130,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // behavior modification
 
 bool caps_word_press_user(uint16_t keycode) {
-    switch (keycode) {
+	switch (keycode) {
 			// Keycodes that continue Caps Word, with shift applied.
 		case KC_A ... KC_Z:
 			add_weak_mods(MOD_BIT(KC_LSFT));  // Apply shift to next key.
@@ -152,28 +152,29 @@ bool caps_word_press_user(uint16_t keycode) {
 
 		default:
 			return false;  // Deactivate Caps Word.
-    }
+	}
 }
 
 uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
 	// If set to 0, it will remove the auto-repeat ability and activate the hold function instead
-    switch (keycode) {
+	switch (keycode) {
 		case RS_ENT:
 		case NM_SPC:
-            return 0;
-        default:
-            return QUICK_TAP_TERM;
-    }
+			return 0;
+		default:
+			return QUICK_TAP_TERM;
+	}
 }
 
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-            // Immediately select the hold action when another key is pressed.
-	   case LS_DEL:
-        case RS_ENT:
-            return true;
-        default:
-            // Do not select the hold action when another key is pressed.
-            return false;
-    }
+	switch (keycode) {
+		// Immediately select the hold action when another key is pressed.
+		case LS_DEL:
+		case LS_INS:
+		case RS_ENT:
+			return true;
+		default:
+			// Do not select the hold action when another key is pressed.
+			return false;
+	}
 }
